@@ -1,5 +1,3 @@
-# .github/workflows/build.yml
-
 name: Build and Push
 
 on:
@@ -12,16 +10,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Verify Username Secret
-        run: |
-          echo "Testing secret..."
-          echo "Username length:"
-          echo "${#USERNAME}"
-        env:
-          USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
 
       - name: Docker Login
         uses: docker/login-action@v3
